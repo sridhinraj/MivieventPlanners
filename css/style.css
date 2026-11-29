@@ -212,38 +212,6 @@ p.lead {
 }
 
 /* ==========================================================================
-   CUSTOM CURSOR (#dot)
-   ========================================================================== */
-#dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
-  border-radius: 50%;
-  background: rgba(245, 243, 239, 0.85);
-  mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 9999;
-  will-change: transform;
-  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
-}
-#dot.wide {
-  width: 50px;
-  height: 50px;
-  margin: -25px 0 0 -25px;
-  background: rgba(212, 175, 55, 0.15);
-  border: 1px solid rgba(212, 175, 55, 0.8);
-  mix-blend-mode: normal;
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-}
-@media (hover: none), (pointer: coarse) {
-  #dot { display: none !important; }
-}
-
-/* ==========================================================================
    GLOBAL SITE HEADER (.site-header)
    ========================================================================== */
 .site-header {

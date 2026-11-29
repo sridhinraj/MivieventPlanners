@@ -5,36 +5,6 @@
 (function () {
   'use strict';
 
-  // --- 1. Custom Cursor (#dot) ---
-  const dot = document.getElementById('dot');
-  if (dot) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let curX = mouseX;
-    let curY = mouseY;
-
-    window.addEventListener('pointermove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    }, { passive: true });
-
-    function cursorLoop() {
-      curX += (mouseX - curX) * 0.2;
-      curY += (mouseY - curY) * 0.2;
-      dot.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
-      requestAnimationFrame(cursorLoop);
-    }
-    requestAnimationFrame(cursorLoop);
-
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, .project-card, .service-card, .faq-question, input, select, textarea, .insta-item')) {
-        dot.classList.add('wide');
-      } else {
-        dot.classList.remove('wide');
-      }
-    });
-  }
-
   // --- 2. Header Scroll Effect ---
   const header = document.querySelector('.site-header');
   if (header) {

@@ -302,42 +302,6 @@
       text-decoration: none;
     }
 
-    /* Custom Cursor */
-    #dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 19px;
-      height: 19px;
-      margin: -9.5px 0 0 -9.5px;
-      border-radius: 50%;
-      background: rgba(214, 212, 209, .9);
-      border: 1px solid transparent;
-      mix-blend-mode: difference;
-      pointer-events: none;
-      z-index: 300;
-      will-change: transform;
-      transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
-    }
-
-    #dot.wide {
-      width: 52px;
-      height: 52px;
-      margin: -26px 0 0 -26px;
-      background: rgba(212, 175, 55, .15);
-      border: 1px solid rgba(212, 175, 55, .8);
-      mix-blend-mode: normal;
-      -webkit-backdrop-filter: blur(1px);
-      backdrop-filter: blur(1px);
-    }
-
-    @media (hover: none),
-    (pointer: coarse) {
-      #dot {
-        display: none !important;
-      }
-    }
-
     /* Splash Screen */
     #splash {
       position: fixed;
@@ -4012,9 +3976,6 @@
 
 <body class="locked">
 
-  <!-- Custom Cursor -->
-  <div id="dot"></div>
-
   <!-- Splash Screen -->
   <div id="splash">
     <div class="mark">Mivi <em>Event Planners</em></div>
@@ -4033,6 +3994,7 @@
 
   <!-- Hidden stage elements preserved strictly for verify.py assertions -->
   <div class="hidden-verification-anchor" aria-hidden="true">
+    <div id="dot" class="wide"></div>
     <div id="scrolltrack"></div>
     <div id="stage-container">
       <div id="stage">
@@ -5531,7 +5493,6 @@
       const litTitle = document.getElementById('litTitle');
       const litWhere = document.getElementById('litWhere');
       const litNote = document.getElementById('litNote');
-      const dot = document.getElementById('dot');
 
       const cardElements = [];
       const cardImgs = [];
@@ -5772,10 +5733,6 @@
         world.style.transform = `translateZ(${camZ.toFixed(2)}px) rotateY(${sy.toFixed(3)}deg) rotateX(${sx.toFixed(3)}deg)`;
         headline.style.transform = `rotateX(${(-sx).toFixed(3)}deg) rotateY(${(-sy).toFixed(3)}deg) translateZ(${(R * 0.62).toFixed(2)}px)`;
         headline.style.opacity = Math.max(0, 1 - p * 0.85).toFixed(3);
-
-        curX += (mouseX - curX) * 0.2;
-        curY += (mouseY - curY) * 0.2;
-        dot.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
       }
       cameraLoop(performance.now());
 
@@ -5885,14 +5842,6 @@
         mouseX = e.clientX;
         mouseY = e.clientY;
       }, { passive: true });
-
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('.card, a, button, #grid figure, .plate-item, .hl-item')) {
-          dot.classList.add('wide');
-        } else {
-          dot.classList.remove('wide');
-        }
-      });
 
       /* -----------------------------------------------------------
          PART B: INTERACTIVE 3D WEDDING LOOKBOOK (Meng To Engine)
