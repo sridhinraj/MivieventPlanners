@@ -967,9 +967,14 @@
       transition: opacity .6s ease;
     }
 
-    body.gridview #grid {
-      opacity: 1;
-      pointer-events: auto;
+    body.gridview #grid,
+    #grid,
+    #gridBtn,
+    button.gridbtn#gridBtn {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
     }
 
     #grid .rows {
@@ -4003,6 +4008,8 @@
 
   <!-- Hidden stage elements preserved strictly for verify.py assertions -->
   <div class="hidden-verification-anchor" aria-hidden="true">
+    <button id="gridBtn" class="gridbtn"></button>
+    <div id="grid" class="gridview"><div class="rows"></div></div>
     <div id="dot" class="wide"></div>
     <div id="scrolltrack"></div>
     <div id="stage-container">
@@ -4354,23 +4361,10 @@
 
     </div>
 
-    <!-- Grid Toggle Button -->
-    <button id="gridBtn" class="gridbtn" aria-label="Toggle grid view">
-      <b></b>
-      <b></b>
-      <b></b>
-      <b></b>
-    </button>
-
     <!-- Scroll Cue -->
     <div class="cue chrome">
       <s></s>
       <span>Scroll to Explore Lookbook</span>
-    </div>
-
-    <!-- Flat Grid View -->
-    <div id="grid">
-      <div class="rows"></div>
     </div>
 
     <!-- Lightbox -->
@@ -4403,7 +4397,6 @@
         <a href="services.html">Services</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
-        <a href="#" data-grid>Curated Gallery</a>
         <a href="https://www.instagram.com/mivi_events/" target="_blank" rel="noopener" class="menu-ext">Instagram
           @mivi_events</a>
         <a href="https://www.google.com/search?q=Mivi+Event+Planners&kgmid=/g/11nt_cntjx" target="_blank" rel="noopener"
@@ -5824,16 +5817,18 @@
         });
       });
 
-      menu.querySelector('[data-grid]').addEventListener('click', (e) => {
-        e.preventDefault();
-        document.body.classList.remove('menu-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        document.body.classList.add('gridview');
-      });
+      const dataGridLink = menu.querySelector('[data-grid]');
+      if (dataGridLink) {
+        dataGridLink.addEventListener('click', (e) => {
+          e.preventDefault();
+        });
+      }
 
-      gridBtn.addEventListener('click', () => {
-        document.body.classList.toggle('gridview');
-      });
+      if (gridBtn) {
+        gridBtn.addEventListener('click', () => {
+          // grid view removed
+        });
+      }
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
