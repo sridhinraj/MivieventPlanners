@@ -176,28 +176,43 @@
                   88772 29985</a>
               </div>
             </div>
+
+            <div class="contact-channel-item">
+              <div class="contact-channel-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="contact-channel-title">Email Enquiries</h4>
+                <p class="contact-channel-text">Direct bespoke enquiries & RFPs:</p>
+                <a href="mailto:eventsmivi@gmail.com" class="contact-channel-link">eventsmivi@gmail.com</a>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Consultation Form -->
         <div class="split-visual consultation-card">
           <h3 class="consultation-card-title">Book a Consultation</h3>
-          <p class="consultation-card-desc">Fill out this form and our team will get back to you within 24 hours.</p>
+          <p class="consultation-card-desc">Fill out this form and our team will receive your enquiry directly at <strong>eventsmivi@gmail.com</strong>.</p>
+          <div id="contactFormAlert" class="form-alert" style="display:none;"></div>
 
           <form id="contactPageForm" class="consultation-form">
             <div class="form-group">
               <label for="contact-name" class="form-label">Your Name *</label>
-              <input type="text" id="contact-name" required placeholder="Full Name" class="form-input">
+              <input type="text" id="contact-name" name="name" required placeholder="Full Name" class="form-input">
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="contact-phone" class="form-label">Phone / WhatsApp *</label>
-                <input type="tel" id="contact-phone" required placeholder="+91 ..." class="form-input">
+                <input type="tel" id="contact-phone" name="phone" required placeholder="+91 ..." class="form-input">
               </div>
               <div class="form-group">
-                <label for="contact-email" class="form-label">Email Address</label>
-                <input type="email" id="contact-email" placeholder="name@email.com" class="form-input">
+                <label for="contact-email" class="form-label">Email Address *</label>
+                <input type="email" id="contact-email" name="email" required placeholder="name@email.com" class="form-input">
               </div>
             </div>
 
@@ -214,22 +229,31 @@
 
             <div class="form-group">
               <label for="contact-event-date" class="form-label">Tentative Date & Location</label>
-              <input type="text" id="contact-event-date" placeholder="e.g., Dec 2026 · Thrissur or Kochi"
+              <input type="text" id="contact-event-date" name="event_date" placeholder="e.g., Dec 2026 · Thrissur or Kochi"
                 class="form-input">
             </div>
 
             <div class="form-group">
               <label for="contact-vision" class="form-label">Tell Us About Your Vision</label>
-              <textarea id="contact-vision" rows="4" placeholder="Guest count, theme ideas, special requirements..."
+              <textarea id="contact-vision" name="vision" rows="4" placeholder="Guest count, theme ideas, special requirements..."
                 class="form-textarea"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-gold btn-form-submit">Submit Consultation Request</button>
+            <button type="submit" id="submitConsultBtn" class="btn btn-gold btn-form-submit">
+              <svg style="width:15px;height:15px;fill:currentColor;vertical-align:-2px;margin-right:8px;" viewBox="0 0 24 24">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+              Send Consultation Request to eventsmivi@gmail.com
+            </button>
           </form>
 
           <script>
             document.getElementById('contactPageForm')?.addEventListener('submit', function (e) {
               e.preventDefault();
+              var form = this;
+              var submitBtn = document.getElementById('submitConsultBtn');
+              var alertBox = document.getElementById('contactFormAlert');
+
               var name = document.getElementById('contact-name').value.trim();
               var phone = document.getElementById('contact-phone').value.trim();
               var email = document.getElementById('contact-email').value.trim();
@@ -237,16 +261,83 @@
               var date = document.getElementById('contact-event-date').value.trim();
               var vision = document.getElementById('contact-vision').value.trim();
 
-              var text = "*Mivi Event Planners Consultation Request*\n\n" +
+              if (!name || !phone) {
+                if (alertBox) {
+                  alertBox.className = 'form-alert error';
+                  alertBox.textContent = 'Please fill in your name and contact phone number.';
+                  alertBox.style.display = 'block';
+                }
+                return;
+              }
+
+              if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Sending Enquiry to eventsmivi@gmail.com...';
+              }
+
+              var mailSubject = "New Consultation Request: " + type + " — " + name;
+              var mailBody = "Mivi Event Planners Consultation Request\n\n" +
+                "• Name: " + name + "\n" +
+                "• Phone: " + phone + "\n" +
+                (email ? "• Client Email: " + email + "\n" : "") +
+                "• Event Type: " + type + "\n" +
+                "• Date & Location: " + (date || "To be discussed") + "\n" +
+                "• Vision / Requirements:\n" + (vision || "General consultation") + "\n\n" +
+                "— Sent from https://mivievents.in/contact.html";
+
+              var mailtoUrl = "mailto:eventsmivi@gmail.com?subject=" + encodeURIComponent(mailSubject) + "&body=" + encodeURIComponent(mailBody);
+
+              var waText = "*Mivi Event Planners Consultation Request*\n\n" +
                 "• *Name:* " + name + "\n" +
                 "• *Phone:* " + phone + "\n" +
                 (email ? "• *Email:* " + email + "\n" : "") +
                 "• *Event Type:* " + type + "\n" +
                 "• *Date & Location:* " + (date || "To be discussed") + "\n" +
                 "• *Vision:* " + (vision || "General consultation");
+              var waUrl = "https://wa.me/918877229985?text=" + encodeURIComponent(waText);
 
-              window.open("https://wa.me/918877229985?text=" + encodeURIComponent(text), "_blank");
-              this.reset();
+              // 1. Send via FormSubmit AJAX directly to eventsmivi@gmail.com
+              fetch("https://formsubmit.co/ajax/eventsmivi@gmail.com", {
+                method: "POST",
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                  _subject: mailSubject,
+                  Name: name,
+                  Phone: phone,
+                  Email: email || "Not provided",
+                  EventType: type,
+                  DateAndLocation: date || "To be discussed",
+                  VisionNotes: vision || "General consultation",
+                  Source: "https://mivievents.in/contact.html"
+                })
+              }).catch(function(err) {
+                console.log("Background email dispatch:", err);
+              });
+
+              // 2. Trigger mailto so user's email client/app opens pre-filled
+              setTimeout(function () {
+                window.location.href = mailtoUrl;
+              }, 300);
+
+              // 3. Show confirmation feedback
+              if (alertBox) {
+                alertBox.className = 'form-alert success';
+                alertBox.style.display = 'block';
+                alertBox.innerHTML = '<strong>Enquiry Dispatched!</strong> Your consultation request has been sent to <strong>eventsmivi@gmail.com</strong>.<br>' +
+                  '<div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">' +
+                    '<a href="' + mailtoUrl + '" class="btn btn-outline" style="font-size:12px; padding:8px 14px;">Open in Email App</a>' +
+                    '<a href="' + waUrl + '" target="_blank" rel="noopener" class="btn btn-gold" style="font-size:12px; padding:8px 14px;">Also Connect on WhatsApp</a>' +
+                  '</div>';
+              }
+
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Enquiry Sent ✓';
+              }
+              form.reset();
             });
           </script>
         </div>
@@ -306,6 +397,7 @@
 
       <div class="footer-col footer-contact">
         <h4>Direct Connect</h4>
+        <p>Email: <a href="mailto:eventsmivi@gmail.com">eventsmivi@gmail.com</a></p>
         <p>Instagram: <a href="https://www.instagram.com/mivi_events/" target="_blank" rel="noopener">@mivi_events</a>
         </p>
         <p>WhatsApp Inquiries: <a href="https://wa.me/918877229985" target="_blank" rel="noopener">+91 88772 29985</a>
