@@ -1,0 +1,16 @@
+{
+  "name": "mivi-event-planners",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mivi Event Planners editorial wedding showcase & automated Playwright/Lighthouse audit suite",
+  "scripts": {
+    "audit": "node scripts/performance-audit.js --mode=all",
+    "audit:mobile": "node scripts/performance-audit.js --mode=mobile",
+    "audit:desktop": "node scripts/performance-audit.js --mode=desktop"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.4.0",
+    "playwright": "^1.51.1"
+  }
+}

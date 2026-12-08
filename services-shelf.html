@@ -3,27 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mivi Event Planners — What We Do · The 3D Event Production Shelf</title>
-<meta name="viewport" id="viewportMeta" content="width=1080, user-scalable=no, viewport-fit=cover">
-<script>
-(function(){
-  function setPhonePortrait1080(){
-    var vp = document.getElementById('viewportMeta');
-    if(!vp) return;
-    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || ('ontouchstart' in window);
-    var isPortrait = window.innerHeight >= window.innerWidth;
-    if(isMobile && isPortrait){
-      vp.setAttribute('content', 'width=1080, user-scalable=no, viewport-fit=cover');
-    } else if(isMobile){
-      vp.setAttribute('content', 'width=1080, user-scalable=no, viewport-fit=cover');
-    } else {
-      vp.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
-    }
-  }
-  setPhonePortrait1080();
-  window.addEventListener('resize', setPhonePortrait1080);
-  window.addEventListener('orientationchange', setPhonePortrait1080);
-})();
-</script>
+<meta name="viewport" id="viewportMeta" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -433,6 +413,335 @@
     pointer-events: auto;
     visibility: visible;
   }
+  .lb-modal:not(.on) * {
+    pointer-events: none !important;
+    visibility: hidden;
+  }
+
+  /* ---------- Mobile Gallery-Wall & Oak Shelf (<= 767px) ---------- */
+  #mobileShelf {
+    display: none;
+    position: relative;
+    z-index: 12;
+    width: 100%;
+    padding: 64px 12px 34px;
+    background:
+      radial-gradient(ellipse 85% 45% at 50% 15%, rgba(255, 245, 228, 0.34), transparent 72%),
+      linear-gradient(180deg, #d7c3a8 0%, #cdb699 55%, #bfa483 100%);
+    color: #241910;
+    box-sizing: border-box;
+  }
+  @media (max-width: 767px) {
+    html.mobile-shelf-html,
+    body.mobile-shelf {
+      height: auto !important;
+      overflow: visible !important;
+      touch-action: pan-y;
+      background: #c8b090;
+    }
+    body.mobile-shelf canvas#gl,
+    body.mobile-shelf .detail,
+    body.mobile-shelf .mbar,
+    body.mobile-shelf .hint,
+    body.mobile-shelf footer {
+      display: none !important;
+    }
+    body.mobile-shelf #mobileShelf {
+      display: block;
+      touch-action: pan-y;
+    }
+  }
+  #mobileShelf,
+  .ms-shelf-group,
+  .ms-row-wrap,
+  .ms-books-row,
+  .ms-book,
+  .ms-oak-plank {
+    touch-action: pan-y;
+  }
+  .ms-shelf-group {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .ms-row-wrap {
+    position: relative;
+    padding: 0 6px;
+  }
+  .ms-books-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+    padding: 0 8px;
+    position: relative;
+    z-index: 2;
+  }
+  @media (min-width: 480px) and (max-width: 767px) {
+    .ms-books-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .ms-oak-plank {
+    position: relative;
+    height: 18px;
+    margin-top: -4px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #b88a56 0%, #9b6f3e 38%, #775129 100%);
+    box-shadow:
+      0 2px 0 rgba(255, 236, 200, 0.32) inset,
+      0 -2px 4px rgba(45, 24, 8, 0.38) inset,
+      0 12px 22px rgba(24, 14, 6, 0.42),
+      0 4px 8px rgba(24, 14, 6, 0.28);
+    z-index: 1;
+  }
+  .ms-book {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    padding: 0;
+    border: 0;
+    border-radius: 3px 5px 5px 3px;
+    overflow: hidden;
+    background: #1a060d;
+    cursor: pointer;
+    text-align: center;
+    transform-origin: bottom center;
+    box-shadow:
+      -3px 0 0 rgba(255, 255, 255, 0.14) inset,
+      0 10px 18px rgba(24, 14, 6, 0.46),
+      0 3px 6px rgba(24, 14, 6, 0.32);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .ms-book:active {
+    transform: translateY(-4px) scale(0.985);
+  }
+  .ms-book-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ms-book-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 2, 6, 0.84) 0%, rgba(10, 2, 6, 0.14) 34%, rgba(10, 2, 6, 0.12) 56%, rgba(10, 2, 6, 0.92) 100%);
+  }
+  .ms-book-frame {
+    position: absolute;
+    inset: 6px;
+    border: 1.5px solid rgba(212, 175, 55, 0.78);
+    box-shadow: inset 0 0 0 3px rgba(10, 2, 6, 0.18), inset 0 0 0 4px rgba(212, 175, 55, 0.34);
+    pointer-events: none;
+  }
+  .ms-book-top {
+    position: relative;
+    z-index: 2;
+    padding: 12px 10px 0;
+  }
+  .ms-book-masthead {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: #fcf3cf;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  }
+  .ms-book-sub {
+    font-family: var(--font-sans);
+    font-size: 7.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #d4af37;
+    margin-top: 2px;
+  }
+  .ms-book-bottom {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    z-index: 2;
+  }
+  .ms-book-vol {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-bottom: 5px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: rgba(212, 175, 55, 0.18);
+    font-size: 7.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f7ecb5;
+  }
+  .ms-book-title {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    line-height: 1.22;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.95);
+  }
+
+  /* ---------- Mobile 3D Hardcover Book Preview (#msPreview) ---------- */
+  .ms-preview {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px 16px;
+    overflow-y: auto;
+    background: rgba(18, 10, 6, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .ms-preview.on {
+    display: flex;
+  }
+  .ms-preview-stage {
+    width: 100%;
+    max-width: 300px;
+    height: 310px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    touch-action: none;
+    user-select: none;
+  }
+  .ms-book3d {
+    position: relative;
+    width: 190px;
+    height: 285px;
+    transform-style: preserve-3d;
+    transform: rotateX(6deg) rotateY(-18deg);
+    transition: transform 0.55s var(--ease);
+  }
+  .ms-book3d.dragging {
+    transition: none;
+  }
+  .ms-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 2px 5px 5px 2px;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  }
+  .ms-face canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ms-face.front {
+    transform: translateZ(14px);
+  }
+  .ms-face.back {
+    transform: rotateY(180deg) translateZ(14px);
+  }
+  .ms-spine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 285px;
+    transform-origin: left center;
+    transform: rotateY(-90deg) translateX(-14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a060d;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-right: 1px solid rgba(0, 0, 0, 0.45);
+  }
+  .ms-spine-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-serif);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f6ebb2;
+    white-space: nowrap;
+  }
+  .ms-pages-right {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    width: 26px;
+    height: 277px;
+    transform-origin: right center;
+    transform: rotateY(90deg) translateX(13px);
+    background: repeating-linear-gradient(90deg, #f6eedc 0px, #f6eedc 2px, #dfd1b8 2px, #dfd1b8 3px);
+  }
+  .ms-pages-top,
+  .ms-pages-bottom {
+    position: absolute;
+    left: 2px;
+    width: 184px;
+    height: 26px;
+    background: repeating-linear-gradient(0deg, #f6eedc 0px, #f6eedc 2px, #dfd1b8 2px, #dfd1b8 3px);
+  }
+  .ms-pages-top {
+    top: 0;
+    transform-origin: top center;
+    transform: rotateX(90deg) translateY(-13px);
+  }
+  .ms-pages-bottom {
+    bottom: 0;
+    transform-origin: bottom center;
+    transform: rotateX(-90deg) translateY(13px);
+  }
+  .ms-preview-meta {
+    text-align: center;
+    margin-top: 10px;
+    max-width: 320px;
+  }
+  .ms-preview-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: #f7ecb5;
+    margin: 0 0 4px;
+  }
+  .ms-preview-hint {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245, 238, 225, 0.65);
+    margin: 0 0 12px;
+  }
+  .ms-preview-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .ms-btn {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: rgba(24, 6, 12, 0.88);
+    color: #f7ecb5;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ms-btn.primary {
+    background: var(--gold-gradient);
+    color: #140308;
+    border-color: transparent;
+  }
   .lb-modal-backdrop {
     position: absolute;
     inset: 0;
@@ -716,7 +1025,7 @@
   .loupe.held .ring { cursor: grabbing; }
   .loupe .ring {
     position: absolute; inset: 0; border-radius: 50%;
-    pointer-events: auto; cursor: grab;
+    pointer-events: auto; touch-action: none; cursor: grab;
     padding: calc(var(--lr, 260px) * 0.058);
     box-shadow: 0 1px 2px rgba(58, 44, 26, 0.35), 0 10px 18px rgba(58, 44, 26, 0.28), 0 26px 40px rgba(58, 44, 26, 0.24), 0 48px 66px rgba(0, 0, 0, 0.35);
   }
@@ -733,7 +1042,7 @@
     transform-origin: 0 50%;
     transform: rotate(40deg) translate(calc(var(--lr, 260px) * 0.33), -50%);
     border-radius: calc(var(--lr, 260px) * 0.06);
-    pointer-events: auto; cursor: grab;
+    pointer-events: auto; touch-action: none; cursor: grab;
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0 13%, rgba(255, 255, 255, 0) 44%, rgba(0, 0, 0, 0.28) 100%),
       linear-gradient(90deg, #d9bd82 0 14%, #a9884e 14% 20%, #6d4c2b 20% 62%, #5a3d22 62% 92%, #7a563180 92% 100%);
@@ -844,7 +1153,7 @@
       width: 100%;
     }
     .sb-stage {
-      touch-action: none;
+      touch-action: pan-y;
       position: relative;
       width: 100%;
     }
@@ -943,6 +1252,29 @@
 </div>
 <button class="menubtn" id="menubtn" aria-label="Catalogue"><span></span><span></span></button>
 <nav class="menu" id="menu" hidden></nav>
+
+<section id="mobileShelf" aria-label="Wedding Magazine Oak Shelf"></section>
+<div id="msPreview" class="ms-preview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="3D Magazine Preview">
+  <div class="ms-preview-stage" id="msPreviewStage">
+    <div class="ms-book3d" id="msBook3d">
+      <div class="ms-face front"><canvas id="msFrontCanvas"></canvas></div>
+      <div class="ms-face back"><canvas id="msBackCanvas"></canvas></div>
+      <div class="ms-spine" id="msSpine"><span class="ms-spine-text" id="msSpineText"></span></div>
+      <div class="ms-pages-right"></div>
+      <div class="ms-pages-top"></div>
+      <div class="ms-pages-bottom"></div>
+    </div>
+  </div>
+  <div class="ms-preview-meta">
+    <h3 class="ms-preview-title" id="msPreviewTitle"></h3>
+    <p class="ms-preview-hint">Drag book to rotate in 3D</p>
+    <div class="ms-preview-acts">
+      <button type="button" class="ms-btn" id="msRotateBtn">↺ Rotate 3D</button>
+      <button type="button" class="ms-btn primary" id="msLookBtn">📖 Look inside</button>
+      <button type="button" class="ms-btn" id="msCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
 
 
 <!-- ══════════════════════════════════════════════════════════════
@@ -1619,7 +1951,7 @@ function wallTexture(px){
    ════════════════════════════════════════════════════════════════════════ */
 const canvas   = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 1100 ? 1.5 : 2));
 renderer.setClearColor(0xc6ae8e,1);
 renderer.toneMapping = THREE.NoToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1935,8 +2267,13 @@ class Spring{
 
 /* ---- one volume ---- */
 const SZW=K.bookW, SZH=K.bookH, SZD=K.bookD;
+const isCompactDesktop = window.innerWidth < 1200;
+const coverSegs = isCompactDesktop ? 24 : 44;
+const coverTexW = isCompactDesktop ? 512 : 768;
+const coverTexH = isCompactDesktop ? 768 : 1152;
+const texAniso = Math.min(isCompactDesktop ? 4 : 8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
 const bodyGeo=new THREE.BoxGeometry(SZW,SZH,SZD);
-const faceGeo=new THREE.PlaneGeometry(SZW,SZH,44,44);
+const faceGeo=new THREE.PlaneGeometry(SZW,SZH,coverSegs,coverSegs);
 const hitGeo =new THREE.PlaneGeometry(SZW*1.06,SZH*0.98);
 const mPos=(i,scroll)=>{
   const k=i-(scroll||0);
@@ -1968,16 +2305,16 @@ function buildBook(data,index){
   gRoot.add(gHover); gHover.add(gWob); gWob.add(gTilt); gTilt.add(gScl);
   scene.add(gRoot);
 
-  const coverTex=new THREE.CanvasTexture(paintCover(data,768,1152));
-  coverTex.colorSpace=THREE.SRGBColorSpace; coverTex.anisotropy=8;
+  const coverTex=new THREE.CanvasTexture(paintCover(data,coverTexW,coverTexH));
+  coverTex.colorSpace=THREE.SRGBColorSpace; coverTex.anisotropy=texAniso;
   B.coverTex = coverTex;
   B.updateCover = function(){
-    const cnv = paintCover(data, 768, 1152);
+    const cnv = paintCover(data, coverTexW, coverTexH);
     coverTex.image = cnv;
     coverTex.needsUpdate = true;
   };
-  const spineTex=new THREE.CanvasTexture(artSpine(data,142,1152));
-  spineTex.colorSpace=THREE.SRGBColorSpace; spineTex.anisotropy=8;
+  const spineTex=new THREE.CanvasTexture(artSpine(data,142,coverTexH));
+  spineTex.colorSpace=THREE.SRGBColorSpace; spineTex.anisotropy=texAniso;
 
   const pages=pagesMaterial(data.edge);
   const spineMat=spineMaterial(spineTex,index*5.7);
@@ -1998,8 +2335,8 @@ function buildBook(data,index){
   back.position.z=-SZD/2-K.chamf-0.0008; back.rotation.y=Math.PI; gScl.add(back);
   B.backLoaded=false;
   B.loadBack=()=>{ if(B.backLoaded)return; B.backLoaded=true;
-    const t=new THREE.CanvasTexture(artBack(data,768,1152));
-    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;backMat.uniforms.uTex.value=t; };
+    const t=new THREE.CanvasTexture(artBack(data,coverTexW,coverTexH));
+    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=texAniso;backMat.uniforms.uTex.value=t; };
 
   const hit=new THREE.Mesh(hitGeo,new THREE.MeshBasicMaterial({visible:false}));
   hit.position.set(B.basePos[0],B.basePos[1],B.basePos[2]-0.04);
@@ -2254,13 +2591,18 @@ function resize(){
   VW=Math.max(1,innerWidth); VH=Math.max(1,innerHeight);
   const isPortrait = (VH >= VW) || (camera && camera.aspect < 1.0) || (innerWidth <= 1080 && innerHeight >= innerWidth);
   document.body.classList.toggle('portrait-mode', isPortrait);
+  const pr=Math.min(window.devicePixelRatio||1, VW < 1100 ? 1.5 : 2);
+  renderer.setPixelRatio(pr);
   renderer.setSize(VW,VH,false);
-  const pr=Math.min(window.devicePixelRatio||1, 2);
   rt.setSize(Math.round(VW*pr),Math.round(VH*pr));
   passMat.uniforms.resolution.value.set(VW*pr,VH*pr);
   frameCamera();
 }
-addEventListener('resize',()=>{resize();washResize();});
+addEventListener('resize',()=>{
+  resize();
+  washResize();
+  if(MOBILE_Q.matches) postShelfHeight();
+});
 
 /* ════════════════════════════════════════════════════════════════════════
    6 · UI
@@ -2646,7 +2988,187 @@ function applyMode(){
   if(MOBILE)setMobileIndex(M.index,true);
   frameCamera();
 }
-MOBILE_Q.addEventListener('change',e=>{MOBILE=false;applyMode();});
+let desktopBooksReady = false;
+function ensureDesktopBooks() {
+  if (desktopBooksReady) return;
+  desktopBooksReady = true;
+  for (let i = 0; i < BOOKS.length; i++) {
+    try {
+      books.push(buildBook(BOOKS[i], i));
+    } catch (err) {
+      console.error('Error building book', i, err);
+    }
+  }
+}
+
+function postShelfHeight() {
+  const ms = document.getElementById('mobileShelf');
+  if (!ms || !MOBILE_Q.matches) return;
+  const group = ms.querySelector('.ms-shelf-group');
+  const contentH = group ? Math.ceil(group.getBoundingClientRect().height + 104) : ms.scrollHeight;
+  const h = Math.max(520, contentH);
+  try {
+    window.parent.postMessage({ action: 'shelfHeight', height: h }, '*');
+  } catch (e) {}
+}
+
+let msRendered = false;
+let msCurrentBook = null;
+let msRotX = 6, msRotY = -18, msFlipped = false;
+
+function renderMobileShelf() {
+  const ms = document.getElementById('mobileShelf');
+  if (!ms) return;
+  if (!msRendered) {
+    msRendered = true;
+    const perRow = window.innerWidth >= 480 ? 3 : 2;
+    const group = document.createElement('div');
+    group.className = 'ms-shelf-group';
+    for (let i = 0; i < BOOKS.length; i += perRow) {
+      const slice = BOOKS.slice(i, i + perRow);
+      const rowWrap = document.createElement('div');
+      rowWrap.className = 'ms-row-wrap';
+      const row = document.createElement('div');
+      row.className = 'ms-books-row';
+      slice.forEach((b) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ms-book';
+        btn.setAttribute('aria-label', b.title);
+        const src = (window.BOOK_PLATES && window.BOOK_PLATES[b.id]) || PLATE_SRC[b.id] || '';
+        btn.innerHTML =
+          `<img class="ms-book-photo" src="${src}" alt="${b.title}" loading="lazy">` +
+          `<div class="ms-book-scrim"></div>` +
+          `<div class="ms-book-frame"></div>` +
+          `<div class="ms-book-top"><div class="ms-book-masthead">MIVI</div><div class="ms-book-sub">Weddings</div></div>` +
+          `<div class="ms-book-bottom"><div class="ms-book-vol">Vol. ${b.vol}</div><div class="ms-book-title">${b.t1}</div></div>`;
+        btn.addEventListener('click', () => openMobilePreview(b));
+        row.appendChild(btn);
+      });
+      const plank = document.createElement('div');
+      plank.className = 'ms-oak-plank';
+      rowWrap.appendChild(row);
+      rowWrap.appendChild(plank);
+      group.appendChild(rowWrap);
+    }
+    ms.textContent = '';
+    ms.appendChild(group);
+  }
+  requestAnimationFrame(postShelfHeight);
+}
+
+function updateMobileBook3d() {
+  const el = document.getElementById('msBook3d');
+  if (!el) return;
+  el.style.transform = `rotateX(${msRotX.toFixed(1)}deg) rotateY(${msRotY.toFixed(1)}deg)`;
+}
+
+function openMobilePreview(b) {
+  msCurrentBook = b;
+  msRotX = 6;
+  msRotY = -18;
+  msFlipped = false;
+  const preview = document.getElementById('msPreview');
+  const frontCanvas = document.getElementById('msFrontCanvas');
+  const backCanvas = document.getElementById('msBackCanvas');
+  const spine = document.getElementById('msSpine');
+  const spineText = document.getElementById('msSpineText');
+  const titleEl = document.getElementById('msPreviewTitle');
+  if (!preview || !frontCanvas || !backCanvas) return;
+
+  const fc = paintCover(b, 512, 768);
+  frontCanvas.width = fc.width;
+  frontCanvas.height = fc.height;
+  frontCanvas.getContext('2d').drawImage(fc, 0, 0);
+
+  const bc = artBack(b, 512, 768);
+  backCanvas.width = bc.width;
+  backCanvas.height = bc.height;
+  backCanvas.getContext('2d').drawImage(bc, 0, 0);
+
+  if (spine) spine.style.background = b.spine || b.cloth || '#1a060d';
+  if (spineText) spineText.textContent = `MIVI · VOL. ${b.vol} · ${b.t1}`;
+  if (titleEl) titleEl.textContent = b.title;
+
+  updateMobileBook3d();
+  preview.classList.add('on');
+  preview.setAttribute('aria-hidden', 'false');
+  try { window.parent.postMessage({ action: 'centerShelfPreview' }, '*'); } catch (e) {}
+}
+
+function closeMobilePreview() {
+  const preview = document.getElementById('msPreview');
+  if (!preview) return;
+  preview.classList.remove('on');
+  preview.setAttribute('aria-hidden', 'true');
+}
+
+(function initMobilePreviewControls() {
+  const stage = document.getElementById('msPreviewStage');
+  const book3d = document.getElementById('msBook3d');
+  const rotateBtn = document.getElementById('msRotateBtn');
+  const lookBtn = document.getElementById('msLookBtn');
+  const closeBtn = document.getElementById('msCloseBtn');
+  let drag = null;
+
+  if (stage && book3d) {
+    stage.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY, rx: msRotX, ry: msRotY };
+      book3d.classList.add('dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      msRotY = drag.ry + (e.clientX - drag.x) * 0.65;
+      msRotX = clamp(drag.rx - (e.clientY - drag.y) * 0.4, -28, 28);
+      updateMobileBook3d();
+    });
+    const endDrag = () => {
+      drag = null;
+      book3d.classList.remove('dragging');
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+  }
+  if (rotateBtn) {
+    rotateBtn.addEventListener('click', () => {
+      msFlipped = !msFlipped;
+      msRotX = 4;
+      msRotY = msFlipped ? 162 : -18;
+      updateMobileBook3d();
+    });
+  }
+  if (lookBtn) {
+    lookBtn.addEventListener('click', () => {
+      if (msCurrentBook) {
+        closeMobilePreview();
+        openLookbookModal({ data: msCurrentBook });
+      }
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeMobilePreview);
+})();
+
+MOBILE_Q.addEventListener('change', e => {
+  MOBILE = false;
+  if (e.matches) {
+    document.documentElement.classList.add('mobile-shelf-html');
+    document.body.classList.add('mobile-shelf');
+    msRendered = false;
+    renderMobileShelf();
+  } else {
+    document.documentElement.classList.remove('mobile-shelf-html');
+    document.body.classList.remove('mobile-shelf');
+    closeMobilePreview();
+    try { window.parent.postMessage({ action: 'shelfHeight', height: null }, '*'); } catch (err) {}
+    ensureDesktopBooks();
+    applyMode();
+    resize();
+    washResize();
+    startIntro();
+    resumeTick();
+  }
+});
 
 const wallFade=new Tw([0]);
 function revealChrome(){
@@ -2698,11 +3220,27 @@ const sbCapBox = document.getElementById('sbCaptions');
 const sbHint = document.getElementById('sbHint');
 const sbStage = document.getElementById('sbStage');
 
-const STRIP_N = 18;
+const STRIP_N = (REDUCED || window.innerWidth < 768) ? 10 : 18;
 const SPAN = 0.449;
 const BETA = 0.60;
 let bookIdx = 0, bookTurn = null;
 let bookStrips = [];
+const preloadedModalSpreads = new Set();
+
+function preloadModalSpread(idx) {
+  const pages = ACTIVE_LOOKBOOK_PAGES;
+  if (!pages || !pages.length) return;
+  const len = pages.length;
+  const targets = [idx, (idx + 1) % len, (idx - 1 + len) % len];
+  for (const t of targets) {
+    const page = pages[t];
+    if (!page || preloadedModalSpreads.has(page.url)) continue;
+    preloadedModalSpreads.add(page.url);
+    const im = new Image();
+    im.src = page.url;
+    if (im.decode) im.decode().catch(() => {});
+  }
+}
 
 function bEl(t, c) { const e = document.createElement(t); if (c) e.className = c; return e; }
 
@@ -3018,6 +3556,7 @@ function loupeEase() {
   }
   return false;
 }
+let lastLoupeUrl = '';
 function placeLoupe() {
   if (!loupe || !sbBook) return;
   const bw = sbBook.clientWidth; if (!bw) return;
@@ -3026,11 +3565,15 @@ function placeLoupe() {
   const maxLr = isNarrow ? 180 : 270;
   const lr = Math.max(minLr, Math.min(maxLr, bw * (isNarrow ? 0.28 : 0.32)));
   loupe.style.setProperty('--lr', lr.toFixed(1) + 'px');
-  loupe.style.transform = 'translate(' + (loupePos.x - lr / 2).toFixed(1) + 'px,' + (loupePos.y - lr / 2).toFixed(1) + 'px)';
+  loupe.style.transform = 'translate3d(' + (loupePos.x - lr / 2).toFixed(1) + 'px,' + (loupePos.y - lr / 2).toFixed(1) + 'px,0)';
   if (loupeLens) {
     const magScale = 2.4;
     const cur = ACTIVE_LOOKBOOK_PAGES[bookIdx] || ACTIVE_LOOKBOOK_PAGES[0];
-    loupeLens.style.backgroundImage = 'url(' + (cur ? cur.url : '') + ')';
+    const nextUrl = cur ? cur.url : '';
+    if (nextUrl !== lastLoupeUrl) {
+      lastLoupeUrl = nextUrl;
+      loupeLens.style.backgroundImage = nextUrl ? 'url(' + nextUrl + ')' : 'none';
+    }
     loupeLens.style.backgroundSize = (bw * magScale).toFixed(1) + 'px auto';
     loupeLens.style.backgroundPosition = (-loupePos.x * magScale + lr / 2).toFixed(1) + 'px ' + (-loupePos.y * magScale + lr / 2).toFixed(1) + 'px';
   }
@@ -3095,7 +3638,7 @@ function syncZoomLayer() {
 
 // Modal open/close controllers
 function openLookbookModal(B) {
-  const bData = B ? B.data : BOOKS[0];
+  const bData = B ? (B.data || B) : BOOKS[0];
   const modal = document.getElementById('lookbook-modal');
   if (!modal) return;
   
@@ -3131,6 +3674,7 @@ function openLookbookModal(B) {
     applyViewBook();
     restLoupe();
     layoutBook();
+    preloadModalSpread(bookIdx);
   }, 40);
 }
 
@@ -3166,9 +3710,31 @@ if (lbFullscreenBtn) {
 }
 
 
+let isShelfVisible = true;
+let tickRaf = null;
+function resumeTick() {
+  if (tickRaf === null && !MOBILE_Q.matches && isShelfVisible && !document.hidden) {
+    last = performance.now();
+    tickRaf = requestAnimationFrame(tick);
+  }
+}
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.action === 'shelfVisibility') {
+    isShelfVisible = !!e.data.visible;
+    if (isShelfVisible && !document.hidden) resumeTick();
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && isShelfVisible) resumeTick();
+});
+
 let last=performance.now();
 function tick(now){
-  requestAnimationFrame(tick);
+  if (MOBILE_Q.matches || !isShelfVisible || document.hidden) {
+    tickRaf = null;
+    return;
+  }
+  tickRaf = requestAnimationFrame(tick);
   NOW=now; const dt=Math.min((now-last)/1000,0.05); last=now;
 
   // during the intro the camera snaps to the pointer instead of easing, so the
@@ -3235,21 +3801,26 @@ function tick(now){
   blurTw.i.update();blurTw.n.update();
 
   const act=(S.anim==='animatingForward'||S.anim==='active'||S.anim==='animatingBackward');
+  if (!act) {
+    camera.layers.set(LAY_BG);
+    renderer.setRenderTarget(null);
+    renderer.clear(true,true,false);
+    renderer.render(scene,camera);
+    return;
+  }
   camera.layers.set(LAY_BG);
   renderer.setRenderTarget(rt);
   renderer.clear(true,true,false);
   renderer.render(scene,camera);
   renderer.setRenderTarget(null);
-  passMat.uniforms.ignoreBlur.value=!act;
+  passMat.uniforms.ignoreBlur.value=false;
   passMat.uniforms.intensity.value=blurTw.i.v[0];
   passMat.uniforms.noiseScale.value=blurTw.n.v[0];
   renderer.clear(true,true,false);
   renderer.render(quadScene,quadCam);
-  if(act){
-    renderer.clearDepth();
-    camera.layers.set(LAY_FG);
-    renderer.render(scene,camera);
-  }
+  renderer.clearDepth();
+  camera.layers.set(LAY_FG);
+  renderer.render(scene,camera);
 }
 
 /* ---- boot ---- */
@@ -3261,18 +3832,23 @@ const frame=()=>new Promise(r=>{let done=false;const go=()=>{if(!done){done=true
 
 (async function boot(){
   try { await loadPlates(); } catch(e){ console.warn('loadPlates error:', e); }
-  for(let i=0; i<BOOKS.length; i++){
-    try {
-      books.push(buildBook(BOOKS[i], i));
-    } catch(err) {
-      console.error('Error building book', i, err);
-    }
+  if (MOBILE_Q.matches) {
+    document.documentElement.classList.add('mobile-shelf-html');
+    document.body.classList.add('mobile-shelf');
+    renderMobileShelf();
+    window.addEventListener('load', postShelfHeight, { once: true });
+    setTimeout(postShelfHeight, 300);
+    setProgress(1);
+    if (loader) loader.classList.add('gone');
+    try { revealChrome(); } catch(e){}
+    return;
   }
+  ensureDesktopBooks();
   try {
     applyMode();
     resize(); washResize();
     setProgress(1);
-    requestAnimationFrame(tick);
+    resumeTick();
   } catch(err) {
     console.error('Error in applyMode/tick:', err);
   }

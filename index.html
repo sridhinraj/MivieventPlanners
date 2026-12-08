@@ -1633,6 +1633,7 @@
       inset: 0;
       border-radius: 50%;
       pointer-events: auto;
+      touch-action: none;
       cursor: grab;
       padding: calc(var(--lr, 270px) * 0.058);
       box-shadow:
@@ -1664,6 +1665,7 @@
       transform: rotate(40deg) translate(calc(var(--lr, 270px) * 0.33), -50%);
       border-radius: calc(var(--lr, 270px) * 0.06);
       pointer-events: auto;
+      touch-action: none;
       cursor: grab;
       background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0 13%, rgba(255, 255, 255, 0) 44%, rgba(0, 0, 0, 0.28) 100%),
@@ -1867,22 +1869,15 @@
     /* Highlights Section */
     .highlights-wrap {
       display: flex;
+      flex-wrap: wrap;
       gap: clamp(16px, 3.5vw, 36px);
-      justify-content: flex-start;
+      justify-content: center;
       align-items: center;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
       padding: 24px 16px 10px;
       max-width: 1080px;
       width: 100%;
       margin: 0 auto;
       box-sizing: border-box;
-    }
-
-    @media (min-width: 768px) {
-      .highlights-wrap {
-        justify-content: center;
-      }
     }
 
     .highlights-wrap::-webkit-scrollbar {
@@ -2052,7 +2047,7 @@
     /* Services Grid */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: 24px;
       max-width: 1180px;
       margin: 40px auto 60px;
@@ -2150,6 +2145,34 @@
 
     .plate-item[aria-current="true"] .loc {
       color: var(--gold-light);
+    }
+
+    @media (max-width: 640px) {
+      .stats-row {
+        gap: 10px;
+        padding-top: 18px;
+      }
+
+      .stat-val {
+        font-size: clamp(22px, 6.2vw, 32px);
+      }
+
+      .stat-lbl {
+        font-size: 9.5px;
+        letter-spacing: 0.06em;
+      }
+
+      .plate-item {
+        grid-template-columns: 2.4em minmax(0, 1fr);
+        gap: 4px 12px;
+        padding: 14px 6px;
+      }
+
+      .plate-item .loc {
+        grid-column: 2;
+        text-align: left;
+        font-size: 11px;
+      }
     }
 
     /* Studio Map & Compact Location Section */
@@ -2508,7 +2531,7 @@
 
       .shader-frame {
         height: 640px;
-        min-height: 520px;
+        min-height: 420px;
       }
 
       .seo-pillars-grid {
@@ -2525,7 +2548,7 @@
 
       .shader-frame {
         height: 620px;
-        min-height: 520px;
+        min-height: 420px;
         border-radius: 12px;
       }
 
@@ -2596,6 +2619,33 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .b-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .b-label {
+      font-family: var(--gilroy);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 239, 0.72);
+      font-weight: 600;
+    }
+
+    .booking-status {
+      min-height: 1.2em;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .booking-status.is-error {
+      color: #ff9a9a;
     }
 
     .b-input {
@@ -2972,6 +3022,7 @@
       min-height: 650px;
       border-radius: 16px;
       overflow: hidden;
+      touch-action: pan-y;
       border: 1px solid rgba(212, 175, 55, 0.35);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
       background: #0a0104;
@@ -2983,6 +3034,7 @@
       height: 100%;
       border: 0;
       display: block;
+      touch-action: pan-y;
     }
 
     .google-maps-card {
@@ -3130,8 +3182,13 @@
     @media (max-width: 900px) {
 
       .about-grid,
-      .booking-box {
+      .booking-box,
+      .google-maps-card {
         grid-template-columns: 1fr;
+      }
+
+      .google-maps-card>* {
+        min-width: 0;
       }
 
       #headline {
@@ -3358,6 +3415,7 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0;
     }
 
     /* Reveal animation base */
@@ -3676,6 +3734,7 @@
     /* ── RIGHT SIDE: image collage ── */
     .hero-right {
       position: relative;
+      min-width: 0;
     }
 
     .hero-collage {
@@ -4009,7 +4068,9 @@
   <!-- Hidden stage elements preserved strictly for verify.py assertions -->
   <div class="hidden-verification-anchor" aria-hidden="true">
     <button id="gridBtn" class="gridbtn"></button>
-    <div id="grid" class="gridview"><div class="rows"></div></div>
+    <div id="grid" class="gridview">
+      <div class="rows"></div>
+    </div>
     <div id="dot" class="wide"></div>
     <div id="scrolltrack"></div>
     <div id="stage-container">
@@ -4633,12 +4694,28 @@
       </div>
 
       <form class="booking-form" id="homeBookingForm">
-        <input class="b-input" id="bf-name" type="text" required placeholder="Your Full Name *">
-        <input class="b-input" id="bf-phone" type="tel" required placeholder="Phone / WhatsApp Number *">
-        <input class="b-input" id="bf-details" type="text"
-          placeholder="Tentative Date &amp; Venue (e.g. Dec 2026, Thrissur)">
-        <textarea class="b-input" id="bf-vision" rows="3" placeholder="Tell us about your wedding vision..."></textarea>
+        <div class="b-field">
+          <label class="b-label" for="bf-name">Full Name *</label>
+          <input class="b-input" id="bf-name" name="name" type="text" required autocomplete="name"
+            placeholder="Your Full Name *">
+        </div>
+        <div class="b-field">
+          <label class="b-label" for="bf-phone">Phone / WhatsApp Number *</label>
+          <input class="b-input" id="bf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+            placeholder="Phone / WhatsApp Number *">
+        </div>
+        <div class="b-field">
+          <label class="b-label" for="bf-details">Tentative Date &amp; Venue</label>
+          <input class="b-input" id="bf-details" name="details" type="text"
+            placeholder="Tentative Date &amp; Venue (e.g. Dec 2026, Thrissur)">
+        </div>
+        <div class="b-field">
+          <label class="b-label" for="bf-vision">Your Wedding Vision</label>
+          <textarea class="b-input" id="bf-vision" name="vision" rows="3"
+            placeholder="Tell us about your wedding vision..."></textarea>
+        </div>
         <button type="submit" class="btn-gold btn-submit-block">Submit Consultation Request &rarr;</button>
+        <div id="bookingStatus" class="booking-status" role="status" aria-live="polite"></div>
       </form>
       <script>
         document.getElementById('homeBookingForm')?.addEventListener('submit', function (e) {
@@ -4647,12 +4724,24 @@
           var phone = document.getElementById('bf-phone').value.trim();
           var details = document.getElementById('bf-details').value.trim();
           var vision = document.getElementById('bf-vision').value.trim();
+          var statusEl = document.getElementById('bookingStatus');
+          if (!name || !phone) {
+            if (statusEl) {
+              statusEl.textContent = 'Please enter your name and phone number so we can reach you.';
+              statusEl.classList.add('is-error');
+            }
+            return;
+          }
           var text = "*Mivi Event Planners Consultation Request*\n\n" +
             "• *Name:* " + name + "\n" +
             "• *Phone:* " + phone + "\n" +
             "• *Date & Venue:* " + (details || "To be discussed") + "\n" +
             "• *Vision:* " + (vision || "General consultation");
           window.open("https://wa.me/918877229985?text=" + encodeURIComponent(text), "_blank");
+          if (statusEl) {
+            statusEl.classList.remove('is-error');
+            statusEl.textContent = 'Consultation details prepared for WhatsApp. Thank you, ' + name + '!';
+          }
           this.reset();
         });
       </script>
@@ -5870,11 +5959,24 @@
       const sbStage = document.getElementById('sbStage');
       const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const STRIP_N = 18;
+      const STRIP_N = (REDUCED || window.innerWidth < 768) ? 10 : 18;
       const SPAN = 0.449;
       const BETA = 0.60;
       let bookIdx = 0, bookTurn = null;
       let bookStrips = [];
+      const preloadedSpreads = new Set();
+
+      function preloadSpread(idx) {
+        const targets = [idx, (idx + 1) % LM, (idx - 1 + LM) % LM];
+        for (const t of targets) {
+          const page = LOOKBOOK_PAGES[t];
+          if (!page || preloadedSpreads.has(page.url)) continue;
+          preloadedSpreads.add(page.url);
+          const im = new Image();
+          im.src = page.url;
+          if (im.decode) im.decode().catch(() => { });
+        }
+      }
 
       function bEl(t, c) { const e = document.createElement(t); if (c) e.className = c; return e; }
 
@@ -5963,6 +6065,7 @@
         marksBook();
         syncZoomLayer();
         placeLoupe();
+        preloadSpread(bookIdx);
       }
 
       let bCapOut = null, bCapIn = null;
@@ -6138,7 +6241,10 @@
       const MAG = 2.3;
       let loupeOn = true, lx = null, ly = null, lgrab = null, lTarget = null;
 
-      function loupeSize() { return Math.round(Math.max(165, Math.min(262, book.clientWidth * 0.235))); }
+      function loupeSize() {
+        const isNarrow = window.innerWidth < 768;
+        return Math.round(Math.max(isNarrow ? 96 : 165, Math.min(isNarrow ? 175 : 262, book.clientWidth * (isNarrow ? 0.28 : 0.235))));
+      }
       function bookBox() { return { x: 0, y: 0, w: book.clientWidth, h: book.clientHeight }; }
       function restLoupe() {
         const b = bookBox();
@@ -6371,12 +6477,43 @@
   </script>
 
   <script>
-    window.addEventListener('message', function (e) {
-      if (e.data && e.data.action === 'scrollToLookbook') {
-        const target = document.getElementById('lookbook-section');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (function () {
+      const shelfFrame = document.querySelector('.shader-frame');
+      const shelfIframe = document.getElementById('shelfIframe');
+
+      if (shelfFrame && shelfIframe && 'IntersectionObserver' in window) {
+        const shelfObs = new IntersectionObserver((entries) => {
+          const entry = entries[0];
+          if (!entry || !shelfIframe.contentWindow) return;
+          try {
+            shelfIframe.contentWindow.postMessage({
+              action: 'shelfVisibility',
+              visible: entry.isIntersecting
+            }, '*');
+          } catch (err) { }
+        }, { threshold: 0.05 });
+        shelfObs.observe(shelfFrame);
       }
-    });
+
+      window.addEventListener('message', function (e) {
+        if (!e.data) return;
+        if (e.data.action === 'scrollToLookbook') {
+          const target = document.getElementById('lookbook-section');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (e.data.action === 'shelfHeight' && shelfFrame) {
+          if (typeof e.data.height === 'number' && e.data.height > 0) {
+            const h = Math.ceil(e.data.height);
+            shelfFrame.style.height = h + 'px';
+            shelfFrame.style.minHeight = h + 'px';
+          } else {
+            shelfFrame.style.height = '';
+            shelfFrame.style.minHeight = '';
+          }
+        } else if (e.data.action === 'centerShelfPreview' && shelfFrame) {
+          shelfFrame.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    })();
   </script>
 
   <script src="js/mivi-ai-guide.js"></script>
